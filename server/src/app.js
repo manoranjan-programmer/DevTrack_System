@@ -58,3 +58,5 @@ app.use('/api/v1/projects', projectRoutes);
 app.use('/api/v1/issues', issueRoutes);
 app.use(notFoundHandler);
 app.use(errorHandler);
+
+export default app;
