@@ -1,0 +1,688 @@
+{
+  "info": {
+    "_postman_id": "2e0d043a-6b16-4f3d-bbb3-6160a6d7f297",
+    "name": "DevTrack API",
+    "description": "Complete API collection for DevTrack (Health, Authentication, Projects & Team, Issues & Lifecycle, Comments, and Analytics). Cookie authentication is used automatically by Postman after Login/Register; state-changing requests include the allowlisted Origin header.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api/v1"
+    },
+    {
+      "key": "clientOrigin",
+      "value": "http://localhost:5173"
+    },
+    {
+      "key": "name",
+      "value": "DevTrack User"
+    },
+    {
+      "key": "email",
+      "value": "devtrack-user@example.com"
+    },
+    {
+      "key": "password",
+      "value": "replace-with-a-local-test-password"
+    },
+    {
+      "key": "memberEmail",
+      "value": "developer@example.com"
+    },
+    {
+      "key": "projectId",
+      "value": "replace-with-a-project-id"
+    },
+    {
+      "key": "issueId",
+      "value": "replace-with-an-issue-id"
+    },
+    {
+      "key": "developerId",
+      "value": "replace-with-a-developer-user-id"
+    },
+    {
+      "key": "testerId",
+      "value": "replace-with-a-tester-user-id"
+    },
+    {
+      "key": "testCaseId",
+      "value": "replace-with-a-test-case-id"
+    },
+    {
+      "key": "commentId",
+      "value": "replace-with-a-comment-id"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health check",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/health"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{clientOrigin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{name}}\",\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/auth/register"
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{clientOrigin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Current user",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/auth/me"
+          }
+        },
+        {
+          "name": "Update profile",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{clientOrigin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated DevTrack User\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/auth/profile"
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{clientOrigin}}"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Projects & Team",
+      "item": [
+        {
+          "name": "List projects",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/projects?page=1&limit=20"
+          }
+        },
+        {
+          "name": "Create project",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{clientOrigin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"DevTrack Core\",\n  \"key\": \"DEV\",\n  \"description\": \"Core issue tracking workspace\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/projects"
+          }
+        },
+        {
+          "name": "Get project details",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/projects/{{projectId}}"
+          }
+        },
+        {
+          "name": "List project members",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/projects/{{projectId}}/members"
+          }
+        },
+        {
+          "name": "Add team member",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{clientOrigin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{memberEmail}}\",\n  \"role\": \"developer\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/projects/{{projectId}}/members"
+          }
+        },
+        {
+          "name": "Update team member role",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{clientOrigin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"tester\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/projects/{{projectId}}/members/{{developerId}}"
+          }
+        },
+        {
+          "name": "Remove team member",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{clientOrigin}}"
+              }
+            ],
+            "url": "{{baseUrl}}/projects/{{projectId}}/members/{{developerId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Issues & Lifecycle",
+      "item": [
+        {
+          "name": "List issues",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/issues?page=1&limit=20"
+          }
+        },
+        {
+          "name": "List my assigned issues",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/issues/my?page=1&limit=20"
+          }
+        },
+        {
+          "name": "Create issue",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{clientOrigin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectId\": \"{{projectId}}\",\n  \"title\": \"Session timeout redirect loses current route\",\n  \"description\": \"When the session expires on a nested issue page, redirecting to login does not preserve the return path.\",\n  \"type\": \"Bug\",\n  \"priority\": \"High\",\n  \"reproductionSteps\": \"1. Open an issue detail page\\n2. Clear session cookie\\n3. Trigger an action\",\n  \"expectedBehavior\": \"User is redirected cleanly to login\",\n  \"actualBehavior\": \"Error state appears without redirect\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/issues"
+          }
+        },
+        {
+          "name": "Get issue details",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/issues/{{issueId}}"
+          }
+        },
+        {
+          "name": "Assign developer and tester",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{clientOrigin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"assignedDeveloper\": \"{{developerId}}\",\n  \"assignedTester\": \"{{testerId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/issues/{{issueId}}/assign"
+          }
+        },
+        {
+          "name": "Testing queue (tester)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/issues/testing-queue?tab=all"
+          }
+        },
+        {
+          "name": "Manager approvals",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/issues/approvals"
+          }
+        },
+        {
+          "name": "Update issue status (In Progress)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{clientOrigin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"In Progress\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/issues/{{issueId}}/status"
+          }
+        },
+        {
+          "name": "Submit issue for testing (Ready for Testing)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{clientOrigin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Ready for Testing\",\n  \"resolutionNotes\": \"Implemented fix and verified locally.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/issues/{{issueId}}/status"
+          }
+        },
+        {
+          "name": "Start testing (Tester)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{clientOrigin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Testing\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/issues/{{issueId}}/status"
+          }
+        },
+        {
+          "name": "Verify fix (Tester)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{clientOrigin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Verified\",\n  \"testingFeedback\": \"All required test cases passed.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/issues/{{issueId}}/status"
+          }
+        },
+        {
+          "name": "Close verified issue (Manager)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{clientOrigin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Closed\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/issues/{{issueId}}/status"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Test Cases & QA",
+      "item": [
+        {
+          "name": "List issue test cases",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/issues/{{issueId}}/test-cases"
+          }
+        },
+        {
+          "name": "Create test case",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{clientOrigin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Verify login redirect\",\n  \"testSteps\": \"1. Open /login\\n2. Sign in\",\n  \"expectedResult\": \"Redirects to /dashboard\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/issues/{{issueId}}/test-cases"
+          }
+        },
+        {
+          "name": "Execute test case",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{clientOrigin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Passed\",\n  \"actualResult\": \"Redirected cleanly to /dashboard\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/test-cases/{{testCaseId}}/execute"
+          }
+        },
+        {
+          "name": "Test execution history",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/test-cases/history"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comments",
+      "item": [
+        {
+          "name": "List issue comments",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/issues/{{issueId}}/comments?page=1&limit=50"
+          }
+        },
+        {
+          "name": "Add issue comment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{clientOrigin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Comment from the DevTrack Postman collection.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/issues/{{issueId}}/comments"
+          }
+        },
+        {
+          "name": "Edit issue comment",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{clientOrigin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Updated comment text.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/comments/{{commentId}}"
+          }
+        },
+        {
+          "name": "Delete issue comment",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{clientOrigin}}"
+              }
+            ],
+            "url": "{{baseUrl}}/comments/{{commentId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Analytics",
+      "item": [
+        {
+          "name": "Dashboard analytics",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/dashboard/stats"
+          }
+        },
+        {
+          "name": "Recent project activity",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/dashboard/activity?page=1&limit=20"
+          }
+        },
+        {
+          "name": "Project analytics",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/projects/{{projectId}}/analytics"
+          }
+        }
+      ]
+    }
+  ]
+}
