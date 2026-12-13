@@ -17,12 +17,14 @@ export function AuthProvider({ children }) {
   const signIn = useCallback(async (credentials) => {
     const user = await login(credentials);
     queryClient.setQueryData(authQueryKey, user);
+    queryClient.invalidateQueries({ queryKey: ['projects'] });
     return user;
   }, [queryClient]);
 
   const signUp = useCallback(async (details) => {
     const user = await register(details);
     queryClient.setQueryData(authQueryKey, user);
+    queryClient.invalidateQueries({ queryKey: ['projects'] });
     return user;
   }, [queryClient]);
 

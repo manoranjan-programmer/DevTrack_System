@@ -3,6 +3,7 @@ import { QueryCache, QueryClient, QueryClientProvider } from '@tanstack/react-qu
 import { BrowserRouter, Navigate, Outlet, Route, Routes, Link } from 'react-router-dom';
 import { authQueryKey, AuthProvider, useAuth } from './context/AuthContext.jsx';
 import { WorkspaceProvider, useWorkspace } from './context/WorkspaceContext.jsx';
+import { clearStoredToken } from './services/api.js';
 import { ToastProvider } from './components/common/Toast.jsx';
 import { ErrorState, PageHeader, Spinner } from './components/common/Primitives.jsx';
 import { LoginPage, RegisterPage } from './pages/AuthPages.jsx';
@@ -32,6 +33,7 @@ const queryClient = new QueryClient({
   queryCache: new QueryCache({
     onError(error, query) {
       if (error?.response?.status === 401 && query.queryKey[0] !== 'auth') {
+        clearStoredToken();
         queryClient.setQueryData(authQueryKey, null);
       }
     },

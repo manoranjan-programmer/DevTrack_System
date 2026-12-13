@@ -1,10 +1,11 @@
 import jwt from 'jsonwebtoken';
 import { config } from '../config/env.js';
+import { extractSessionToken } from '../controllers/authController.js';
 import { User } from '../models/User.js';
 import { ApiError } from '../utils/ApiError.js';
 
 export async function requireAuth(request, _response, next) {
-  const token = request.cookies?.[config.jwtCookieName];
+  const token = extractSessionToken(request);
   if (!token) {
     next(new ApiError(401, 'Authentication required'));
     return;

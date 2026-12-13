@@ -24,6 +24,7 @@ app.use(
       callback(null, origin && config.clientOrigins.includes(origin) ? origin : false);
     },
     credentials: true,
+    allowedHeaders: ['Content-Type', 'Authorization'],
   }),
 );
 app.use(requireAllowedOrigin);

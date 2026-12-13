@@ -173,4 +173,44 @@ describe('authentication API', () => {
     expect(response.status).toBe(401);
     expect(response.body).toMatchObject({ success: false, message: 'Authentication required' });
   });
+
+  it('supports Bearer token authentication across workspace endpoints and revokes it on logout', async () => {
+    const registerRes = await request(app)
+      .post('/api/v1/auth/register')
+      .set('Origin', origin)
+      .send({
+        name: 'New Workspace User',
+        email: 'bearer.user@example.com',
+        password: 'StrongPassword!123',
+      });
+
+    expect(registerRes.status).toBe(201);
+    const token = registerRes.body.data.token;
+    expect(typeof token).toBe('string');
+    expect(token.length).toBeGreaterThan(20);
+
+    // Works without cookies (e.g. cross-origin Vercel -> Render) for a new user with 0 projects
+    const [meRes, projectsRes, dashboardRes] = await Promise.all([
+      request(app).get('/api/v1/auth/me').set('Authorization', `Bearer ${token}`),
+      request(app).get('/api/v1/projects').set('Authorization', `Bearer ${token}`),
+      request(app).get('/api/v1/dashboard/stats').set('Authorization', `Bearer ${token}`),
+    ]);
+
+    expect(meRes.status).toBe(200);
+    expect(meRes.body.data.user.email).toBe('bearer.user@example.com');
+    expect(projectsRes.status).toBe(200);
+    expect(projectsRes.body.data).toEqual([]);
+    expect(dashboardRes.status).toBe(200);
+
+    const logoutRes = await request(app)
+      .post('/api/v1/auth/logout')
+      .set('Origin', origin)
+      .set('Authorization', `Bearer ${token}`);
+    expect(logoutRes.status).toBe(200);
+
+    const afterLogout = await request(app)
+      .get('/api/v1/auth/me')
+      .set('Authorization', `Bearer ${token}`);
+    expect(afterLogout.status).toBe(401);
+  });
 });
