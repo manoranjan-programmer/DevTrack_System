@@ -109,9 +109,13 @@ npm test
 npm run build
 ```
 
-All 34 backend integration tests across 6 test files pass against an isolated `mongodb-memory-server` database, and ESLint and `vite build` pass without errors.
+All 36 backend integration tests across 6 test files pass against an isolated `mongodb-memory-server` database, and ESLint and `vite build` pass without errors.
 
-Known limitations: frontend React components and drag-and-drop interactions are verified via ESLint, Vite production builds, and manual browser testing rather than automated browser tests; standalone `mongodb-memory-server` does not run a replica set, so cascade deletes use ordered cleanup fallback in tests; cross-origin production deployments require a same-origin `/api/v1` proxy for `SameSite=Strict` cookies.
+**Vercel Deployment:** Deploy `server` and `client` as two Vercel projects from the same repository:
+- Backend (`Root Directory: server`): set `NODE_ENV=production`, `MONGODB_URI`, `JWT_SECRET`, and `CLIENT_ORIGIN` (your Vercel frontend URL). `server/server.js` exports the Express app for Vercel's native Express runtime and reuses cached MongoDB connections across invocations.
+- Frontend (`Root Directory: client`, `Build Command: npm run build`, `Output Directory: dist`): set `VITE_API_URL=https://<your-backend-project>.vercel.app/api/v1`.
+
+Known limitations: frontend React components and drag-and-drop interactions are verified via ESLint, Vite production builds, and manual browser testing rather than automated browser tests; standalone `mongodb-memory-server` does not run a replica set, so cascade deletes use ordered cleanup fallback in tests; cross-origin deployments rely on Bearer JWT headers when third-party cookies are blocked.
 
 ## AI Development Experience — Code0
 

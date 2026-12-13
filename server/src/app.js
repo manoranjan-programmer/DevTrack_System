@@ -3,6 +3,7 @@ import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import helmet from 'helmet';
 import { config } from './config/env.js';
+import { connectToDatabase } from './db/connect.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import { requireAllowedOrigin } from './middleware/requireAllowedOrigin.js';
 import authRoutes from './routes/authRoutes.js';
@@ -37,6 +38,15 @@ app.get('/api/v1/health', (_request, response) => {
     message: 'DevTrack API is healthy',
     data: { status: 'ok' },
   });
+});
+
+app.use('/api/v1', async (_request, _response, next) => {
+  try {
+    await connectToDatabase();
+    next();
+  } catch (error) {
+    next(error);
+  }
 });
 
 app.use('/api/v1/auth', authRoutes);

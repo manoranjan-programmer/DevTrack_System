@@ -33,7 +33,12 @@ async function startServer() {
   process.on('SIGTERM', () => void shutdown('SIGTERM'));
 }
 
-startServer().catch((error) => {
-  console.error('Failed to start DevTrack API', error);
-  process.exitCode = 1;
-});
+if (!process.env.VERCEL) {
+  startServer().catch((error) => {
+    console.error('Failed to start DevTrack API', error);
+    process.exitCode = 1;
+  });
+}
+
+export { app };
+export default app;
