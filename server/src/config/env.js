@@ -38,7 +38,7 @@ const environment = environmentSchema.parse(process.env);
 
 function parseClientOrigins(value) {
   return value.split(',').map((origin) => {
-    const trimmedOrigin = origin.trim();
+    const trimmedOrigin = origin.trim().replace(/\/+$/, '');
     const parsedOrigin = new URL(trimmedOrigin);
 
     if (parsedOrigin.origin !== trimmedOrigin) {
